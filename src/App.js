@@ -1,23 +1,35 @@
-import logo from './logo.svg';
 import './App.css';
+import React, { useState } from 'react';
+import Navbar from './Components/Navbar';
+import NewsComponent from './Components/NewsComponent';
+import LoadingBar from 'react-top-loading-bar';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-function App() {
+const App = () => {
+  const pageSize = 6;
+  const [progress, setProgress] = useState(0);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+
+    <div>
+      <Router>
+        <LoadingBar
+          height={4}
+          color='#f11946'
+          progress={progress}
+        />
+        <Navbar/>
+
+        <Routes>
+          <Route path="/" element={<NewsComponent setProgress={setProgress} key="general" pageSize={pageSize} category="general" country="us" />} />
+          <Route exact path="/home" element={<NewsComponent setProgress={setProgress} key="general" pageSize={pageSize} category="general" country="us" />} />
+          <Route exact path="/sports" element={<NewsComponent setProgress={setProgress} key="sports" pageSize={pageSize} category="sports" country="us" />} />
+          <Route exact path="/technology" element={<NewsComponent setProgress={setProgress} key="technology" pageSize={pageSize} category="technology" country="us" />} />
+          <Route exact path="/science" element={<NewsComponent setProgress={setProgress} key="science" pageSize={pageSize} category="science" country="us" />} />
+          <Route exact path="/health" element={<NewsComponent setProgress={setProgress} key="health" pageSize={pageSize} category="health" country="us" />} />
+          <Route exact path="/business" element={<NewsComponent setProgress={setProgress} key="business" pageSize={pageSize} category="business" country="us" />} />
+          <Route exact path="/entertainment" element={<NewsComponent setProgress={setProgress} key="entertainment" pageSize={pageSize} category="entertainment" country="us" />} />
+        </Routes>
+      </Router>
     </div>
   );
 }
