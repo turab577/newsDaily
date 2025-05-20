@@ -3,7 +3,7 @@ import defaultImage from './news.jpg';
 
 const NewsItem = ({ title, description, imageUrl, newsUrl,author,date }) => {
   return (
-    <div className="card my-3">
+    <div className="card my-3 h-3">
       <img src={imageUrl || defaultImage} className="card-img-top" alt="News" />
       <div className="card-body">
         <h5 className="card-title">{title}</h5>

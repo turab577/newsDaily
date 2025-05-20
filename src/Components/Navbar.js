@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from "react-router-dom";
 import './Navbar.css';
 
 const Navbar = () => {
   const [darkMode, setdarkMode] = useState(false);
+  const navbarRef = useRef(null);
 
   const toggleMode = () => {
     setdarkMode(prevMode => !prevMode);
@@ -26,14 +27,35 @@ const Navbar = () => {
   const navbarStyle = {
     backgroundColor: darkMode ? '#1F1F1F' : '#FFFFFF',
     boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
-    
   };
 
+  // 🔻 Close navbar on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const toggleBtn = document.querySelector('.navbar-toggler');
+      const isNavbarOpen = document.querySelector('.navbar-collapse.show');
+
+      if (
+        isNavbarOpen &&
+        navbarRef.current &&
+        !navbarRef.current.contains(event.target) &&
+        !toggleBtn.contains(event.target)
+      ) {
+        toggleBtn.click(); // Programmatically trigger the collapse
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div>
+    <div ref={navbarRef}>
       <nav className="navbar navbar-expand-lg fixed-top" style={navbarStyle}>
         <div className="container-fluid">
-          <Link className="navbar-brand" to="/" style={{...navLinkStyle, fontWeight: 'bold', fontSize: '1.5rem'}}>
+          <Link className="navbar-brand" to="/" style={{ ...navLinkStyle, fontWeight: 'bold', fontSize: '1.5rem' }}>
             newsDaily
           </Link>
           <button className="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">

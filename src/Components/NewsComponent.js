@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 import InfiniteScroll from "react-infinite-scroll-component";
 
 const NewsComponent = (props) => {
-  const [progress, setProgress] = useState(0);
+  const [Progress ,setProgress] = useState(0);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [totalResults, setTotalResults] = useState(0);
@@ -64,7 +64,7 @@ const NewsComponent = (props) => {
                     title={element.title ? element.title.slice(0, 45) +'   ...': ""}
                     description={
                       element.description
-                        ? element.description.slice(0, 74)
+                        ? element.description.slice(0, 74)+ " ....."
                         : ""
                     }
                     imageUrl={element.urlToImage}
